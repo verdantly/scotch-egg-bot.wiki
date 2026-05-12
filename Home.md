@@ -1,6 +1,6 @@
 # 🥚 Scotch Egg Bot: Installation & Usage Guide
 
-Welcome to the official setup guide for the **Scotch Egg Bot**! This lightweight, highly-efficient Discord bot automatically announces server events and sends personalized, opt-in DM reminders to your community exactly 24 hours and 1 hour before an event begins.
+Welcome to the official setup guide for the **Scotch Egg Bot**! This lightweight, highly-efficient Discord bot automatically announces server events and sends opt-in reminders (either via private DM or public channel @ mentions) to your community exactly 24 hours and 1 hour before an event begins.
 
 This guide will walk you through the setup process step-by-step.
 
@@ -15,7 +15,6 @@ Before running the code, you need to create a bot application on Discord and gat
 3. **Get your Bot Token:** Navigate to the "Bot" tab, click **Reset Token**, and copy the new token (this is your `DISCORD_TOKEN`). *Never share this publicly!*
 4. **Enable Privileged Intents:** Scroll down on the "Bot" tab and toggle on:
    - **Server Members Intent**
-   - **Message Content Intent**
 5. **Invite the Bot:** Go to "OAuth2" -> "URL Generator". Check the `bot` and `applications.commands` scopes. Give it the necessary permissions (Send Messages, Read Message History, View Channels, Embed Links), copy the generated URL, and paste it into your browser to invite the bot to your server.
 
 ---
@@ -103,7 +102,7 @@ Now that the bot is online and commands are registered, open your Discord server
 ### 1. Set the Announcement Channel
 Administrators must tell the bot which text channel to use for event announcements. 
 Type the following command in any channel:
-> `/setchannel channel:#events`
+> `/settings channel channel:#events`
 
 *Success! Event announcements will now be posted in #events.*
 
@@ -113,14 +112,16 @@ The moment you create an event, the bot will instantly post a rich-embed announc
 
 ### 3. Opting In (The "Remind Me!" Button)
 Users who want to be notified simply click the **⏰ Remind Me!** button attached to the bot's announcement message. 
-- The bot will DM them exactly 24 hours and 1 hour before the event starts.
+- Depending on the server's configuration mode, the bot will either DM them or publicly @ ping them in the channel exactly 24 hours and 1 hour before the event starts.
 - If they click it again, they will be opted out.
 
 ### 4. Commands Reference
-- `/setchannel [channel]` - Sets or changes the server's announcement channel.
+- `/settings channel [channel]` - Sets or changes the server's announcement channel.
+- `/settings mode [mode]` - Toggles whether event reminders are posted publicly in the channel or DMed privately to opted-in users.
+- `/settings view` - Admin command that shows current bot configurations.
 - `/announceevent [event_link_or_id]` - Manually forces the bot to post an announcement for an existing event (useful if the bot was offline when the event was originally created).
-- `/checkchannel` - Public command that tells users which channel is currently configured for announcements.
 - `/myreminders` - Public command that lists all upcoming events you are currently receiving reminders for in this server.
+- `/help` - Displays information on how to use the bot and a list of available commands.
 
 ---
 
